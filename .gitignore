@@ -1,0 +1,16 @@
+# Private notes, never pushed
+*.local.md
+progress-log.md
+
+# .NET build output
+bin/
+obj/
+
+# Secrets
+.env
+.env.*
+
+# Editor files
+.vs/
+.vscode/
+.idea/

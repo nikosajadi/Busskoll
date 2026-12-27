@@ -1,0 +1,19 @@
+# Render setup for the free online demo (https://render.com).
+# In the Render dashboard: New > Blueprint, then pick this repo.
+# After that, every push to main updates the online version by itself.
+#
+# Free plan: the app sleeps after about 15 minutes without visitors, and the
+# next visitor waits around a minute. Positions are only kept in memory.
+services:
+  - type: web
+    name: busskoll
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /api/positions
+    autoDeploy: true
+    envVars:
+      # The port the server listens on (see Dockerfile).
+      - key: PORT
+        value: "5080"
